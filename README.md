@@ -1,58 +1,28 @@
-\# Q-Fense: Runtime Post-Quantum Cryptographic Discovery
+# Q-Fense: Post-Quantum Cryptographic Discovery & Threat Hunting
 
+**Q-Fense** is a suite of specialised cybersecurity tools designed to help enterprises passively map legacy cryptographic dependencies and hunt threats during the migration to Post-Quantum Cryptography (PQC).
 
+Because cryptographic discovery spans live server memory, static codebases, and forensic event logs, Q-Fense is modular. Each engine runs natively in its optimal environment.
 
-\*\*Q-Fense\*\* passively maps legacy cryptographic dependencies in live enterprise environments without requiring source code access or causing network disruption. 
+## The Q-Fense Suite
 
+### 1. [QFense eBPF Agent](./eBPF-Agent) (Linux)
+* **Status:** Open Source (MIT)
+* **Environment:** Linux (Kernel 6.x)
+* **Purpose:** A dynamic live-memory discovery tool. It uses eBPF Uprobes and Kprobes to intercept `libcrypto.so` and `libssl.so`, mapping runtime legacy cryptographic assets into CycloneDX 1.7 CBOMs without requiring source code access.
 
+### 2. [QFense CBOM Scanner](./CBOM-Scanner) (Cross-Platform)
+* **Status:** Open Source
+* **Environment:** Python 3.x
+* **Purpose:** A lightweight, polyglot static analysis engine. It uses robust AST parsing to scan massive proprietary codebases (Python, Java, Go) for vulnerable public-key encryption and exports machine-readable JSON compliance artifacts.
 
-Enterprises cannot migrate to Post-Quantum Cryptography (PQC) because they suffer from cryptographic blind spots. Static Application Security Testing (SAST) completely misses runtime execution, ephemeral key generation, and closed-source vendor binaries. 
+### 3. [QFense Trace](./Trace-Engine) (Windows)
+* **Status:** Proprietary Evaluation (Commercial License Required for Enterprise Deployment)
+* **Environment:** Windows 10/11 / Server (Offline First)
+* **Purpose:** A deterministic, offline incident response and forensic triage engine. It correlates raw `.evtx` logs against thousands of Sigma signatures and stateful behavioral heuristics to detect post-quantum threat vectors.
 
-
-
-Q-Fense solves this by hooking into the Linux kernel to audit live cryptographic usage, outputting standardized CycloneDX 1.7 Cryptographic Bill of Materials (CBOMs).
-
-
-
-\## Architecture
-
-Q-Fense operates through three unified modules:
-
-1\. \*\*\[eBPF-Agent](./eBPF-Agent):\*\* A 100% passive, low-overhead agent that intercepts OpenSSL (libcrypto.so) runtime memory via Uprobes.
-
-2\. \*\*\[CBOM-Scanner](./CBOM-Scanner):\*\* Parses intercepted telemetry into standardized JSON CycloneDX 1.7 formats.
-
-3\. \*\*\[Trace-Engine](./Trace-Engine):\*\* An AST-compiled Sigma matcher and stateful Complex Event Processor for advanced threat hunting and anomaly detection.
-
-
-
-\## Quick Start (Docker)
-
+## Getting Started
+To explore the architecture, clone this repository with its submodules:
 ```bash
-
-git clone --recurse-submodules \[https://github.com/AbdullahNadeem1804/Q-Fense.git](https://github.com/AbdullahNadeem1804/Q-Fense.git)
-
-cd Q-Fense
-
-docker-compose up -d
-
+git clone --recurse-submodules [https://github.com/AbdullahNadeem1804/Q-Fense.git](https://github.com/AbdullahNadeem1804/Q-Fense.git)
 ```
-
-Note: Requires a Linux kernel with eBPF support enabled.
-
-
-
-Benchmarks \& Overhead
-
-CPU Impact: < 1% overhead under standard load.
-
-
-
-Latency: Negligible impact on cypher suite negotiation.
-
-
-
-Research \& Academic Background
-
-The Q-Fense architecture evolved alongside research into Multi-Agent Intrusion Detection Systems (MA-IDS) for healthcare IoMT networks, enforcing PQC across constrained architectures.
-
