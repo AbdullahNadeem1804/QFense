@@ -6,17 +6,17 @@ Because cryptographic discovery spans live server memory, static codebases, and 
 
 ## The Q-Fense Suite
 
-### 1. [QFense eBPF Agent](./eBPF-Agent) (Linux)
+### 1. [QFense eBPF Agent](https://github.com/AbdullahNadeem1804/QFense-eBPF-Agent) (Linux)
 * **Status:** Open Source (MIT)
 * **Environment:** Linux (Kernel 6.x)
 * **Purpose:** A dynamic live-memory discovery tool. It uses eBPF Uprobes and Kprobes to intercept `libcrypto.so` and `libssl.so`, mapping runtime legacy cryptographic assets into CycloneDX 1.7 CBOMs without requiring source code access.
 
-### 2. [QFense CBOM Scanner](./CBOM-Scanner) (Cross-Platform)
+### 2. [QFense CBOM Scanner](https://github.com/AbdullahNadeem1804/QFense-CBOM-Scanner) (Cross-Platform)
 * **Status:** Open Source
 * **Environment:** Python 3.x
 * **Purpose:** A lightweight, polyglot static analysis engine. It uses robust AST parsing to scan massive proprietary codebases (Python, Java, Go) for vulnerable public-key encryption and exports machine-readable JSON compliance artifacts.
 
-### 3. [QFense Trace](./Trace-Engine) (Windows)
+### 3. [QFense Trace](https://github.com/AbdullahNadeem1804/QFense-Trace) (Windows)
 * **Status:** Proprietary Evaluation (Commercial License Required for Enterprise Deployment)
 * **Environment:** Windows 10/11 / Server (Offline First)
 * **Purpose:** A deterministic, offline incident response and forensic triage engine. It correlates raw `.evtx` logs against thousands of Sigma signatures and stateful behavioral heuristics to detect post-quantum threat vectors.
