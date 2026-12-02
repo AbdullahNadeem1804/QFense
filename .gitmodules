@@ -1,9 +1,11 @@
 [submodule "eBPF-Agent"]
 	path = eBPF-Agent
 	url = https://github.com/AbdullahNadeem1804/QFense-eBPF-Agent
+	branch = main
 [submodule "CBOM-Scanner"]
 	path = CBOM-Scanner
 	url = https://github.com/AbdullahNadeem1804/QFense-CBOM-Scanner
+	branch = main
 [submodule "Trace-Engine"]
 	path = Trace-Engine
 	url = https://github.com/AbdullahNadeem1804/QFense-Trace
